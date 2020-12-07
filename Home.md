@@ -10,12 +10,12 @@ There are so far:
 
 ## Protocol
 
-[protocol.md](protocol.md)
+[protocol.md](protocol)
 
 ## EEPROM Layout
 
-[eeprom_layout.md](eeprom_layout.md)
+[eeprom_layout.md](eeprom_layout)
 
 ## Gadgets
 
-[gadgets.md](gadgets.md)
+[gadgets.md](gadgets)
