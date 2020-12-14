@@ -21,8 +21,6 @@
 
 `session_id` is an id used to amtch responses to requests sent prior.
 
-
-
 None of the keys are optional, but the `receiver` and `payload` can be `null` for broadcasts and other special messages.
 
 ## Special Messages
@@ -78,6 +76,55 @@ This broadcast should be send to the bridge periodically to report alivelyness
 ##### Response Frame Info
 
 No response is sent
+
+---
+
+### Sync Config
+
+This Request is sent by the bridge to get configuration info from a client
+
+##### Request Frame Info
+
+| Sender | Receiver | Path             |
+|:------ |:--------:| ----------------:|
+| Master | Chip     | `smarthome/sync` |
+
+##### Request Payload
+
+```json
+{}
+```
+
+##### Response Frame Info
+
+| Sender | Receiver | Path             |
+|:------ |:--------:| ----------------:|
+| Chip   | Master   | `smarthome/sync` |
+
+##### Response Payload
+
+```json
+{
+  "runtime_id": int,
+  "gadgets":  [
+  	{
+    	"name": str,
+        "type": int,
+        "characteristics": [
+        	{
+              "type": int,
+              "min": int,
+              "max": int,
+              "step": int,
+              "val": int
+            },
+            ...
+        ]
+    },
+    ...
+  ]
+}
+```
 
 ---
 
