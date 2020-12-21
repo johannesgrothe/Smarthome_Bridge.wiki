@@ -1,5 +1,7 @@
 # Smarthome Bridge API Specification
 
+The API of the Bridge can be found at localhost:4999
+
 ## Get Info
 
 ### Bridge
@@ -43,6 +45,7 @@
                "type": uint,
                "min": int,
                "max": int,
+               "step": int,
                "value": int
             },
             ...
@@ -57,8 +60,8 @@
 
 ##### Request
 
-| Type | Path       |
-|:----:| ----------:|
+| Type | Path          |
+|:----:| -------------:|
 | GET  | `/connectors` |
 
 ##### Response
@@ -92,9 +95,50 @@
        {
           "name": string,
           "is_active": bool,
-          "gadgets": [string]
+          "last_connected": ulong,
+          "created": ulong
        },
        ...
    ]
 }
 ```
+
+## Write Settings
+
+### Restart Client
+
+##### Request
+
+| Type | Path                             |
+|:----:| --------------------------------:|
+| POST | `/clients/<client_name>/restart` |
+
+##### Payload
+
+```json
+{}
+```
+
+##### Response
+
+HTTP-Statuscode
+
+### Write Client Config
+
+##### Request
+
+| Type | Path                                  |
+|:----:| -------------------------------------:|
+| POST | `/clients/<client_name>/write_config` |
+
+##### Payload
+
+Config to write
+
+```json
+{}
+```
+
+##### Response
+
+HTTP-Statuscode
