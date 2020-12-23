@@ -107,6 +107,13 @@ This Request is sent by the bridge to get configuration info from a client
 {
   "runtime_id": int,
   "boot_mode": int,
+  "sw_uploaded": string,
+  "sw_commit": string,
+  "sw_branch": string
+  "port_mapping": {
+      "<int>": uint,
+      ...
+  }
   "gadgets":  [
       {
         "name": str,
