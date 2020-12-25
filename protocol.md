@@ -92,8 +92,12 @@ This Request is sent by the bridge to get configuration info from a client
 ##### Request Payload
 
 ```json
-{}
+{
+    "server_time": ulong long
+}
 ```
+
+`server_time` is the time in ms since the epochs
 
 ##### Response Frame Info
 

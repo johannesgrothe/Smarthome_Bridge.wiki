@@ -17,6 +17,9 @@ The API of the Bridge can be found at localhost:4999
 ```json
 {
   "bridge_name": string,
+  "software_commit": string,
+  "software_branch": string,
+  "running_since": string,
   "gadget_count": int,
   "connector_count": int,
   "client_count": int,
