@@ -99,7 +99,7 @@ The API of the Bridge can be found at localhost:4999
           "name": string,
           "is_active": bool,
           "last_connected": ulong,
-          "boot mode": int,
+          "boot_mode": int,
           "sw_uploaded": string,
           "sw_commit": string,
           "sw_branch": string
