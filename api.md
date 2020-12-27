@@ -2,6 +2,12 @@
 
 The API of the Bridge can be found at localhost:4999
 
+## General Info
+
+### Timestamps
+
+All timestamps are delivered in the `%Y-%m-%d %H:%M:%S`-format
+
 ## Get Info
 
 ### Bridge
