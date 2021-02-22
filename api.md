@@ -10,7 +10,11 @@ All timestamps are delivered in the `%Y-%m-%d %H:%M:%S`-format
 
 All Json representations in this documentation are generated from the json schemas used for checking the actual incoming and outgoing requests. You can see them here: https://github.com/johannesgrothe/Smarthome_Bridge/tree/master/json_schemas
 
+***
+
 ## System
+
+***
 
 ### Root
 
@@ -46,6 +50,8 @@ None
 }
 ```
 
+***
+
 ### Read Bridge Information
 
 Reads information about the bridge
@@ -80,11 +86,17 @@ None
     "client_count": "<uint>",
     "connector_count": "<uint>",
     "gadget_count": "<uint>",
+    "git_version": "Optional<string>",
+    "pipenv_version": "Optional<string>",
+    "platformio_version": "Optional<string>",
+    "python_version": "Optional<string>",
     "running_since": "<string>",
-    "software_branch": "<string>",
-    "software_commit": "<string>"
+    "software_branch": "Optional<string>",
+    "software_commit": "Optional<string>"
 }
 ```
+
+***
 
 ### Read Serial Ports
 
@@ -123,6 +135,8 @@ None
 }
 ```
 
+***
+
 ### Read Bridge Configs
 
 Reads the names of the stored client configs from the bridge
@@ -158,6 +172,8 @@ None
     ]
 }
 ```
+
+***
 
 ### Read Config
 
@@ -197,7 +213,11 @@ None
 }
 ```
 
+***
+
 ## Gadgets
+
+***
 
 ### Read Gadget Information
 
@@ -248,7 +268,11 @@ None
 {}
 ```
 
+***
+
 ## Clients
+
+***
 
 ### Read Client Information
 
@@ -296,6 +320,8 @@ None
 }
 ```
 
+***
+
 ### Restart Client
 
 Restarts the client specified in the url parameter
@@ -331,6 +357,8 @@ None
     "status": "<string>"
 }
 ```
+
+***
 
 ### Flash Software
 
@@ -368,6 +396,8 @@ None
     "status": "<string>"
 }
 ```
+
+***
 
 ### Write Config to Network Client
 
@@ -430,6 +460,8 @@ None
 }
 ```
 
+***
+
 ### Write Config to Serial Client
 
 Writes the config contained in the request body to the client connected via serial
@@ -491,7 +523,11 @@ None
 }
 ```
 
+***
+
 ## Connectors
+
+***
 
 ### Read Connector Information
 
