@@ -14,10 +14,10 @@ A number identifier for every gadget type
 | lamp_basic | 2 |
 | fan_westinghouse_ir | 3 |
 | lamp_westinghouse_ir | 4 |
-| sh_doorbell_basic | 5 |
-| sh_wallswitch_basic | 6 |
-| sh_sensor_motion_hr501 | 7 |
-| sh_sensor_temperature_dht | 8 |
+| doorbell_basic | 5 |
+| wallswitch_basic | 6 |
+| sensor_motion_hr501 | 7 |
+| sensor_temperature_dht | 8 |
 
 
 
