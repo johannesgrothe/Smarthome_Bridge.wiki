@@ -38,7 +38,7 @@ The broadcast is used to identify every chip in the network.
 ##### Request Payload
 
 ```json
-null
+{}
 ```
 
 ##### Response Frame Info
@@ -50,7 +50,9 @@ null
 ##### Response Payload
 
 ```json
-null
+{
+    "runtime_id": int
+}
 ```
 
 ---
@@ -142,7 +144,7 @@ This Request is sent by the bridge to get configuration info from a client
 
 ### Reset config
 
-The request is used to reset the whole eeprom of the receiving chip.
+The request is used to erase the storage the config is saved in.
 
 ##### Frame Info
 
@@ -153,17 +155,8 @@ The request is used to reset the whole eeprom of the receiving chip.
 ##### Request Payload
 
 ```json
-{
-  "reset_option": string
-}
+{}
 ```
-
-Supported reset options:
-
-- "erase"
-- "complete"
-- "config"
-- "gadgets"
 
 ##### Response Payload
 
@@ -205,19 +198,9 @@ The request is used to reboot the chip.
 
 ---
 
-## Write Settings
+## Write Config
 
-### Possible Params to Write
-
-| Param Name | Value Datatype |
-|:---------- |:--------------:|
-| id         | int            |
-| wifi_ssid  | string         |
-| wifi_pw    | string         |
-| mqtt_ip    | string         |
-| mqtt_port  | string         |
-| mqtt_user  | string         |
-| mqtt_pw    | string         |
+Writes the sent config to whatever storage is currently used to boot.
 
 ##### Frame Info
 
@@ -229,8 +212,7 @@ The request is used to reboot the chip.
 
 ```json
 {
-  "param": string,
-  "value": <value datatype>
+  "config": dict
 }
 ```
 
