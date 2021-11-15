@@ -6,19 +6,25 @@ Documentation for the smarthome systems API endpoints
 
 ## Table of Contents
 
-[Write System Config](#write_system_config)
+[Write System Config](#write-system-config)
 
-[Write Event Config](#write_event_config)
+[Write Event Config](#write-event-config)
 
-[Write Gadget Config](#write_gadget_config)
+[Write Gadget Config](#write-gadget-config)
 
-[Client Heartbeat](#client_heartbeat)
+[Client Heartbeat](#client-heartbeat)
 
-[Read Bridge Info](#read_bridge_info)
+[Read Bridge Info](#read-bridge-info)
 
-[Read Clients Info](#read_clients_info)
+[Read Clients Info](#read-clients-info)
 
-[Read Gadgets Info](#read_gadgets_info)
+[Read Gadgets Info](#read-gadgets-info)
+
+[Sync Gadget](#sync-gadget)
+
+[Update Gadget](#update-gadget)
+
+[Sync Client](#sync-client)
 
 -----
 
@@ -40,6 +46,8 @@ Config received by the Client
 `
 config/system/write
 `
+
+Schema: [api_client_write_system_config.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_client_write_system_config.json)
 
 ```json
 {
@@ -63,6 +71,8 @@ config/system/write
 #### Response
 
 Response acknowledging the successful writing of the Config
+
+Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/default_message.json)
 
 ```json
 {
@@ -92,6 +102,8 @@ Config received by the Client
 config/event/write
 `
 
+Schema: [api_client_write_event_config.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_client_write_event_config.json)
+
 ```json
 {
   "config": {
@@ -110,6 +122,8 @@ config/event/write
 #### Response
 
 Response acknowledging the successful writing of the Config
+
+Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/default_message.json)
 
 ```json
 {
@@ -139,6 +153,8 @@ Config received by the Client
 config/gadget/write
 `
 
+Schema: [api_client_write_gadget_config.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_client_write_gadget_config.json)
+
 ```json
 {
   "config": {
@@ -163,6 +179,8 @@ config/gadget/write
 #### Response
 
 Response acknowledging the successful writing of the Config
+
+Schema: [default_message.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/default_message.json)
 
 ```json
 {
@@ -191,6 +209,8 @@ Config received by the Client
 `
 heartbeat
 `
+
+Schema: [bridge_heartbeat_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/bridge_heartbeat_request.json)
 
 ```json
 {
@@ -223,6 +243,8 @@ No request payload needed
 info/bridge
 `
 
+Schema: [api_empty_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_empty_request.json)
+
 ```json
 {}
 ```
@@ -230,6 +252,8 @@ info/bridge
 #### Response
 
 Every bit of relevant meta information about the bridge
+
+Schema: [api_get_info_response.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_get_info_response.json)
 
 ```json
 {
@@ -268,6 +292,8 @@ No request payload needed
 info/clients
 `
 
+Schema: [api_empty_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_empty_request.json)
+
 ```json
 {}
 ```
@@ -275,6 +301,8 @@ info/clients
 #### Response
 
 Json containing information about all clients currently known to the bridge
+
+Schema: [api_get_all_clients_response.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_get_all_clients_response.json)
 
 ```json
 {
@@ -314,6 +342,8 @@ No request payload needed
 info/gadgets
 `
 
+Schema: [api_empty_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_empty_request.json)
+
 ```json
 {}
 ```
@@ -321,6 +351,8 @@ info/gadgets
 #### Response
 
 Json containing information about all gadgets currently known to the bridge
+
+Schema: [api_get_all_gadgets_response.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_get_all_gadgets_response.json)
 
 ```json
 {
@@ -344,6 +376,155 @@ Json containing information about all gadgets currently known to the bridge
   ]
 }
 ```
+
+-----
+
+### Sync Gadget
+
+ TODO NOT NEEDED ANYMORE
+ Syncs a gadget with the bridge
+
+Option            | Value
+----------------- | -----------------
+Broadcast Allowed | Yes
+Sender            | Client
+Receiver          | Bridge
+HTTP Method       | No HTTP Allowed
+
+#### Request
+
+Sync information for the bridge
+
+`
+sync/gadget
+`
+
+Schema: [api_gadget_sync_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_gadget_sync_request.json)
+
+```json
+{
+  "gadget": {
+    "characteristics": [
+      {
+        "max": "<int>",
+        "min": "<int>",
+        "percentage_value": "<uint>",
+        "step_value": "<uint>",
+        "steps": "<uint>",
+        "true_value": "<int>",
+        "type": "<uint>"
+      }
+    ],
+    "client": "<string>",
+    "name": "<string>",
+    "type": "<uint>"
+  }
+}
+```
+
+#### Response
+
+No response is expected
+
+-----
+
+### Update Gadget
+
+Updates the mutable characteristics of a gadget
+
+Option                  | Value
+----------------------- | -----------------------
+Broadcast Allowed       | Yes
+Sender                  | Client, Web Application
+Receiver                | Bridge
+HTTP Method             | POST
+
+#### Request
+
+Information to update the gadget with
+
+`
+update/gadget
+`
+
+Schema: [api_gadget_update_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_gadget_update_request.json)
+
+```json
+{
+  "characteristics": [
+    {
+      "step_value": "<int>",
+      "type": "<uint>"
+    }
+  ],
+  "id": "<string>",
+  "name": "<string>"
+}
+```
+
+#### Response
+
+No response is expected
+
+-----
+
+### Sync Client
+
+Syncs a client with the bridge
+
+Option            | Value
+----------------- | -----------------
+Broadcast Allowed | Yes
+Sender            | Client
+Receiver          | Bridge
+HTTP Method       | No HTTP Allowed
+
+#### Request
+
+Sync information for the client
+
+`
+sync/gadget
+`
+
+Schema: [api_client_sync_request.json](https://github.com/johannesgrothe/Smarthome_System/blob/master/json_schemas/api_client_sync_request.json)
+
+```json
+{
+  "client": {
+    "boot_mode": "<int>",
+    "port_mapping": {
+      "<[0-9]+>": "<uint>"
+    },
+    "runtime_id": "<uint>",
+    "sw_branch": "Optional<string>",
+    "sw_commit": "Optional<string>",
+    "sw_uploaded": "Optional<string>"
+  },
+  "gadgets": [
+    {
+      "characteristics": [
+        {
+          "max": "<int>",
+          "min": "<int>",
+          "percentage_value": "<uint>",
+          "step_value": "<uint>",
+          "steps": "<uint>",
+          "true_value": "<int>",
+          "type": "<uint>"
+        }
+      ],
+      "client": "<string>",
+      "name": "<string>",
+      "type": "<uint>"
+    }
+  ]
+}
+```
+
+#### Response
+
+No response is expected
 
 -----
 
